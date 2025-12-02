@@ -4,9 +4,10 @@ https://github.com/K7MDL2/SDRPlusPlus
 
 I cloned the scroll wheel code replacing the mouse wheel events with the encoder events and removed the requirement to have the mouse in the FFT window area.  Currently I have VFO Tune, and encoders control for Zoom, FFT Min and Max sliders.  There are also 2 switches to toggle the encoder assignments.
 
-On a RPi use you must add this dtoverlay line so the OS handles the encoder events for you and presents the events in a file.
+On a RPi use you must add this dtoverlay line so the OS handles the encoder and switch events for you and presents the events in a file.
 
     dtoverlay=rotary-encoder,pin_a=18,pin_b=17,relative_axis=1,steps-per-period=1
+    dtoverlay=gpio-key,gpio=25,label="rotary-switch-25",keycode=185
 
 for RPi5
 
