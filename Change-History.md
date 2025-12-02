@@ -32,7 +32,7 @@ This is in my /boot/firmware/config.txt   I have 2 entries for the encoder pushb
 
 Eventually I want to pass CMake a -Doptionxxx value to enable RPi features, or not. For now, is it locally defined.  Note my other 2 encoders are using pin A values of 16 and 20.
 
-Below you can see read_encoder(device_index) used in main_windows.cpp:
+Below you can see read_encoder(device_index) used in main_windows.cpp.  This will automatically open the associated file if needed, no initialization required.
 
 		#ifdef __RASPI__
 		// Handle VFO Encoder
