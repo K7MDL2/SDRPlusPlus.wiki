@@ -1,4 +1,6 @@
-Dec 1, 2025 - Refactored code to break out open file and read encoder into their own functions.  Only 1 line is needed to get counts in the main code now.  Added support to open and read up to 3 encoders.  Uses a #define device ID (E_VFO, E_FFT_MAX, E_FFT_MIN, E_ZOOM) to identify which encoder.  If the file is not open on read it will open the file and remember the file handle.  If the file cannot be opened, then an error is printed to the log and a count of zero is returned which causes no action on that read attempt.
+Dec 1, 2025 - Added in support for 2 encoder push switches.  The first is configured to toggle between FFT MIN and MAX.  The 2nd toggles between ZOOM and a function TBD.
+
+Refactored code to break out open file and read encoders into their own functions.  Only 1 line is needed to get result values in the main code now.  Added support to open and read up to 3 encoders.  Uses a #define device ID (E_VFO, E_FFT_MAX, E_FFT_MIN, E_ZOOM) to identify which encoder.  If the file is not open on read it will open the file and remember the file handle.  If the file cannot be opened, then an error is printed to the log and a count of zero is returned which causes no action on that read attempt.
 
 This config is hard-coded in the core/src/gui/main_window.h until config is added in the future.
 
