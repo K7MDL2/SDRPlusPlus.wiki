@@ -1,3 +1,5 @@
+Be sure to read this page to configure your encoders: https://github.com/K7MDL2/SDRPlusPlus/wiki
+
 Dec 3, 2025 - Pushing the 2nd encoder switch now toggles between Zoom and Snap Interval.  It is very basic.  Rotate clockwise and the interval (aka tuning step rate) increases from 1Hz to 1MHz by a factor of 10 then stops.  Counterclockwise to reverse back to 1Hz.  The displayed Snap Interval is *per demod mode* and is not updated or saved today.  I have not figured out how to do that from main_window.cpp, it is done in the radio module code.
 
 Dec 2, 2025 - Added in support for 2 encoder push switches.  The first is configured to toggle between FFT MIN and MAX.  The 2nd toggles between ZOOM and a function TBD.
