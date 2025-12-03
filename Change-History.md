@@ -1,6 +1,8 @@
-Dec 1, 2025 - Added in support for 2 encoder push switches.  The first is configured to toggle between FFT MIN and MAX.  The 2nd toggles between ZOOM and a function TBD.
+Dec 3, 2025 - Pushing the 2nd encoder switch now toggles between Zoom and Snap Interval.  It is very basic.  Rotate clockwise and the interval (aka tuning step rate) increases from 1Hz to 1MHz by a factor of 10 then stops.  Counterclockwise to reverse back to 1Hz.  The displayed Snap Interval is *per demod mode* and is not updated or saved today.  I have not figured out how to do that from main_window.cpp, it is done in the radio module code.
 
-Refactored code to break out open file and read encoders into their own functions.  Only 1 line is needed to get result values in the main code now.  Added support to open and read up to 3 encoders.  Uses a #define device ID (E_VFO, E_FFT_MAX, E_FFT_MIN, E_ZOOM) to identify which encoder.  If the file is not open on read it will open the file and remember the file handle.  If the file cannot be opened, then an error is printed to the log and a count of zero is returned which causes no action on that read attempt.
+Dec 2, 2025 - Added in support for 2 encoder push switches.  The first is configured to toggle between FFT MIN and MAX.  The 2nd toggles between ZOOM and a function TBD.
+
+Dec 1, 2025 - Refactored code to break out open file and read encoders into their own functions.  Only 1 line is needed to get result values in the main code now.  Added support to open and read up to 3 encoders.  Uses a #define device ID (E_VFO, E_FFT_MAX, E_FFT_MIN, E_ZOOM) to identify which encoder.  If the file is not open on read it will open the file and remember the file handle.  If the file cannot be opened, then an error is printed to the log and a count of zero is returned which causes no action on that read attempt.
 
 The key to making this work is creating your device configuration in /boot/firmware/config.txt.   I have 3 entries for 3 encoders and 2 entries for the encoder pushbuttons.
 
