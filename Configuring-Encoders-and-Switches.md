@@ -32,13 +32,13 @@ Switch and encoder Role IDs get mapped to a device ID at time of read.  More tha
 	#define _ZOOM 		 4
 	#define _SNAP_INTERVAL   5
 
-Function *open_GPIO_device(int device)* opens one of the 5 devices.
+Function *open_GPIO_device(int device)* opens one of the 5 devices.  This is done automatically when you read the device, no need to call it yourself.
 
-Function *read_switch(int device)* reads 1 of the switches (_AUX1_SW or _AUX2_SW) and returns a switch state value
+Function *read_switch(int device)* reads 1 of the switches (_AUX1_SW or _AUX2_SW) and returns a switch state value.  Opens the event file if needed.
 
-Function *read_encoder(int device)* reads 1 of the encoders (_VFO, _AUX1_ENC, _AUX2_ENC) and returns a count value
+Function *read_encoder(int device)* reads 1 of the encoders (_VFO, _AUX1_ENC, _AUX2_ENC) and returns a count value.   Opens the event file if needed.
 
-If a switch has been pressed ( read_switch(device ID) != 0 ), the assigned function for that associated encoder is toggled (made active).  Here the first Aux encoder switch is polled and if pressed, toggles between FFT Min and FFT Max. 
+If a switch has been pressed ( read_switch(device ID) != 0 ), the assigned Role for that associated encoder is toggled (made active).  Here the first Aux encoder switch is polled and if pressed, toggles between FFT Min and FFT Max roles. 
 
     if ((e_dir = read_switch(_AUX1_SW)) !=0) { // read switch 
 	//flog::info("SWITCH1: state={0}", e_dir);
@@ -68,4 +68,4 @@ Read encoder _AUX1_ENC if FFT MAX is active
         ... do stuff  with e_dir which is the direction.  Possible values are 0, 1
     }
 
-
+You can assign any role to any device dynamically.  The long-term goal is to map role assignments to devices via a config file.
