@@ -1,3 +1,17 @@
+I have 3 encoders and 2 switches assigned to multiple roles.  One is VFO using a quality 128ppr encoder. There are 2 "Aux" encoders, these are your standard 24ppr encoders with detent with integral push switch.
+
+Code has been added to SDR++ in core/src/gui/main_window.cpp and .h to read and process these devices for 5 "Roles".  The Aux encoders share 2 Roles each.  The push switch toggles the active Role.
+
+1. VFO
+2. FFT Max
+3. FFT Min
+4. Zoom
+5. Snap Interval
+
+Below is how they are configured and used today.  There is no config file yet.
+
+_______________________________________
+
 There is 1 dt_overlay line for each device in */boot/firmware/config.txt* on RPi 5, */boot/config.txt* on RPi4.
 
     dtoverlay=rotary-encoder,pin_a=18,pin_b=17,relative_axis=1,steps-per-period=1
