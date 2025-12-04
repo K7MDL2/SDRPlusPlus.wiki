@@ -65,21 +65,21 @@ If a switch has been pressed ( read_switch(device ID) != 0 ), the assigned Role 
 An encoder is read by calling read_encoder with the encoder ID.
 
     int enc_count = read_encoder(_VFO_ENC);  // read encoder assigned to VFO
-    ... do stuff with enc_count ...
-    possible values are -x, 0, +x.  
-    Most common is +1 or -1. for 1 event since last read.  0 is no event to report
+    ... if enc_count != 0 then do stuff with enc_count ...
+    enc_count possible values are -x, 0, +x.  
+    Most common is +1 or -1 but could be higher if multiple events came fast since last read.  0 is no event to report
     sign is direction.
 
 Read encoder _AUX2_ENC if Snap Interval (aka Tune Step Rate) is active
 
     if ((enc_aux2_sw == _SNAP_INTERVAL) && (e_dir = read_encoder(_AUX2_ENC)) != 0) {
-        ... do stuff  with e_dir which is the direction.  Possible values are 0, 1
+        ... do stuff  with e_dir which is the direction.  Possible values are -x & +x
     }
 
 Read encoder _AUX1_ENC if FFT MAX is active
 
     if ((enc_aux1_sw == _FFT_MAX) && (e_dir = read_encoder(_AUX1_ENC)) != 0) {
-        ... do stuff  with e_dir which is the direction.  Possible values are 0, 1
+        ... do stuff  with e_dir which is the direction.  Possible values are -x & +x.
     }
 
 You can assign any role to any device dynamically.  The long-term goal is to map role assignments to devices via a config file.
