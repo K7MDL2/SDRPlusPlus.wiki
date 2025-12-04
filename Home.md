@@ -44,12 +44,16 @@ In SDR++ I added support for 3 encoders and 2 switches to be able to toggle the 
 
 I typically use one encoder to adjust the min and max FFT levels, using the push switch to toggle the encoder assignment between them.  Another encoder handles Zoom and maybe step rate. One of the knobs on my control head is an analog volume pot for the stereo amp module so I do not use digital volume, I leave it set near full.
 
+Configuration details are here:
+
+https://github.com/K7MDL2/SDRPlusPlus/wiki/Configuring-Encoders-and-Switches
+
 The changes to the code involve these functions so far:
-int MainWindow::open_encoder(int device) // opens the file path indicated by the device index number passed (1-3).
+int MainWindow::open_GPIO_device(int device) // opens the file path indicated by the device index number passed (1-3).
 int MainWindow::read_encoder(int device) // Reads the open event file for the device index passed in. If the files is not open (file handle is -1) then the file is opened.
 int MainWindow::read_switch(int device) // reads the switch event file for the named device, opening the device if needed.
 
-All that is required in the main program is to call read_encoder(E_VFO) to open and read the VFO encoder.  It returns the count(s) with + or - to indicate direction. Then use that counts value to adjust the VFO, or slider position in other cases like Min and Max FFT and Zoom.   Same thing for a switch.
+All that is required in the main program is to call read_encoder(_VFO_ENC) to open and read the VFO encoder device.  It returns the count(s) with + or - to indicate direction. Then use that counts value to adjust the VFO, or slider position in other cases like Min and Max FFT and Zoom.   Same thing for a switch.
 
 On a Pi5 you can build from source builds pretty fast, especially when only changing 1 file.
 
