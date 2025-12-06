@@ -22,7 +22,7 @@ I have steps-per-period=1 which suits my particular encoder, adjust to suit your
 Here is an example of a rotary encoder and a GPIO switch defined in the code to match those config.txt entries.
 
     const char* ENC_VFO = "/dev/input/by-path/platform-rotary@12-event";  // for PinA=GPIO18
-    const char* ENC_FFT_TOGGLE = "/dev/input/by-path/platform-button@19-event"; //  for PinA=GPIO25 toggle function
+    const char* ENC_AUX1_SW = "/dev/input/by-path/platform-button@19-event"; //  for PinA=GPIO25 toggle function
 
 The number at the end of the name is the hex value of the Pin_A GPIO number so it is repeatable. Here it is my pin 18 (0x12) for the encoder and pin 25 (0x19) for the switch.  Edit it to match your device pin assignments.  If the values are backwards, reverse pin A and B assignments and reboot.
 
