@@ -18,7 +18,7 @@ Use a switch role assignment variable to see which Role is active.
 Example: Read encoder _AUX1_ENC if FFT MAX is active
 
     if ((enc_aux1_sw == _FFT_MAX) && (e_dir = read_encoder(_AUX1_ENC)) != 0) {
-        ... do stuff  with e_dir which is the direction.  Possible values are 0, 1
+        ... do stuff  with e_dir which is the direction.  Possible values are -x, +x
     }
 The full details are in a new Wiki page https://github.com/K7MDL2/SDRPlusPlus/wiki/Configuring-Encoders-and-Switches
 
