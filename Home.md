@@ -2,7 +2,7 @@ In this SDR++ fork I have added code in core/src/gui/main_window.cpp to enable r
 
 https://github.com/K7MDL2/SDRPlusPlus
 
-I cloned the scroll wheel code replacing the mouse wheel events with the encoder events and removed the requirement to have the mouse in the FFT window area.  Currently I have VFO Tune, and encoders control for Zoom, FFT Min and Max sliders.  There are also 2 switches to toggle the encoder assignments.
+I emulated mouse scroll wheel and slider events with encoder events and removed the requirement to have the mouse in the FFT window area for the control to operate.  Currently I have VFO Tune encoder, and 2 encoders assigned Roles for Zoom Slider, Snap Interval, FFT Min and FFT Max sliders.  There are also 2 encoder push switches that toggle the encoder role assignments so 4 roles share 2 Aux encoders.
 
 On a RPi use you must add this dtoverlay line so the OS handles the encoder and switch events for you and presents the events in a file.
 
