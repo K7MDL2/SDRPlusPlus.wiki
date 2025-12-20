@@ -17,8 +17,9 @@ There is 1 dt_overlay line for each device in */boot/firmware/config.txt* on RPi
     dtoverlay=rotary-encoder,pin_a=18,pin_b=17,relative_axis=1,steps-per-period=1
     dtoverlay=rotary-encoder,pin_a=20,pin_b=26,relative_axis=1,steps-per-period=1
     dtoverlay=rotary-encoder,pin_a=16,pin_b=19,relative_axis=1,steps-per-period=1
-    dtoverlay=gpio-key,gpio=8,label="rotary-switch-8",keycode=184
     dtoverlay=gpio-key,gpio=25,label="rotary-switch-25",keycode=185
+    dtoverlay=gpio-key,gpio=8,label="rotary-switch-8",keycode=184
+   
 
 The pathnames for each device event file are defined in *main_window.h*
 
